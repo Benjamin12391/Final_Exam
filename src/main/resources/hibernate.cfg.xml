@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <!-- MS SQL Server connection settings -->
+        <property name="hibernate.connection.driver_class">com.microsoft.sqlserver.jdbc.SQLServerDriver</property>
+        <property name="connection.url">jdbc:sqlserver://185.119.119.126:1433;databaseName=hopperdb;encrypt=true;trustServerCertificate=true</property>
+        <property name="connection.username">hopper</property>
+        <property name="connection.password">hopper</property>
+
+        <!-- JDBC connection pool (use the built-in) -->
+        <property name="connection.pool_size">5</property>
+
+        <!-- SQL dialect -->
+        <property name="dialect">org.hibernate.dialect.SQLServerDialect</property>
+
+        <!-- Echo all executed SQL to stdout -->
+        <property name="show_sql">true</property>
+
+        <!-- Use validate to ensure schema is correct without changing it -->
+        <property name="hbm2ddl.auto">validate</property>
+
+        <!-- Entity mapping -->
+        <mapping class="at.fvie.swingapp.entity.Item"/>
+    </session-factory>
+</hibernate-configuration>
